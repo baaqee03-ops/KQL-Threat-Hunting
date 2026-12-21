@@ -1,0 +1,13 @@
+// Platform: Microsoft Defender XDR
+// MITRE ATT&CK: T1059.001 - PowerShell
+
+DeviceProcessEvents
+| where Timestamp > ago(7d)
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| where ProcessCommandLine contains "-EncodedCommand"
+    or ProcessCommandLine contains "-ExecutionPolicy Bypass"
+    or ProcessCommandLine contains "DownloadString"
+| project Timestamp, DeviceName, AccountName,
+    FileName, ProcessCommandLine,
+    InitiatingProcessFileName
+| order by Timestamp desc
