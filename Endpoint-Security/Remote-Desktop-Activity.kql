@@ -1,0 +1,13 @@
+// Platform: Microsoft Defender XDR
+// MITRE ATT&CK: T1021.001 - Remote Desktop Protocol
+
+DeviceLogonEvents
+| where Timestamp > ago(7d)
+| where ActionType == "LogonSuccess"
+| where LogonType == "RemoteInteractive"
+| summarize
+    TotalLogons = count(),
+    FirstSeen = min(Timestamp),
+    LastSeen = max(Timestamp)
+    by DeviceName, AccountName, RemoteIP
+| order by TotalLogons desc
