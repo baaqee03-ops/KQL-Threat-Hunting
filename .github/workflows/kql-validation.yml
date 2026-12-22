@@ -1,0 +1,40 @@
+
+name: KQL Detection Repository Validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Validate README
+        run: test -s README.md
+
+      - name: Verify KQL query files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          files = list(Path(".").rglob("*.kql"))
+
+          if not files:
+              raise SystemExit("No KQL files found")
+
+          for file in files:
+              if not file.read_text().strip():
+                  raise SystemExit(f"Empty file: {file}")
+
+              print(f"PASSED: {file}")
+
+          print(f"Verified {len(files)} KQL files")
+          PY
