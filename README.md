@@ -2,6 +2,7 @@
 Threat hunting and detection engineering using Microsoft Sentinel, Defender XDR, KQL, and MITRE ATT&amp;CK.
 
 # KQL Threat Hunting & Detection Engineering
+[![KQL Validation](https://github.com/baaqee03-ops/KQL-Threat-Hunting/actions/workflows/kql-validation.yml/badge.svg?branch=main)](https://github.com/baaqee03-ops/KQL-Threat-Hunting/actions/workflows/kql-validation.yml)
 
 ![KQL](https://img.shields.io/badge/Language-KQL-blue)
 ![Sentinel](https://img.shields.io/badge/Microsoft-Sentinel-blue)
@@ -54,4 +55,3 @@ baaqee03-ops
 Cybersecurity Engineer | CompTIA Security+ | USMC Veteran
 
 
-[![KQL Validation](https://github.com/baaqee03-ops/KQL-Threat-Hunting/actions/workflows/kql-validation.yml/badge.svg?branch=main)](https://github.com/baaqee03-ops/KQL-Threat-Hunting/actions/workflows/kql-validation.yml)
