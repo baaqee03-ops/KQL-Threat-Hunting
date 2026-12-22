@@ -52,3 +52,6 @@ Queries require testing and tuning before production use.
 baaqee03-ops
 
 Cybersecurity Engineer | CompTIA Security+ | USMC Veteran
+
+
+[![KQL Validation](https://github.com/baaqee03-ops/KQL-Threat-Hunting/actions/workflows/kql-validation.yml/badge.svg?branch=main)](https://github.com/baaqee03-ops/KQL-Threat-Hunting/actions/workflows/kql-validation.yml)
